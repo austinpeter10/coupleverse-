@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoupleVerse — two hearts, one game</title>
+<style>
+:root{--bg:#f7f6f3;--card:#fff;--ink:#242321;--muted:#85817b;--line:#e9e6e1;--accent:#b67d8b;--accent2:#ead6dc;--good:#668675;--shadow:0 16px 50px #33241b0b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+.wrap{max-width:760px;margin:auto;padding:28px 20px 60px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}.brand{font-size:15px;letter-spacing:.12em;font-weight:700}.brand span{color:var(--accent)}.pill{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:8px 12px;border-radius:30px}
+.hero{text-align:center;padding:34px 12px 26px}.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:700}.hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(42px,9vw,68px);margin:13px 0 10px;letter-spacing:-.05em}.hero p{color:var(--muted);font-size:15px;line-height:1.6;margin:0 auto;max-width:440px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow);margin:18px 0}.row{display:flex;gap:12px;flex-wrap:wrap}.field{flex:1;min-width:180px}label{display:block;font-size:12px;color:var(--muted);margin:0 0 8px}input,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;color:var(--ink);font-size:15px;outline:none}input:focus,select:focus{border-color:var(--accent)}
+button{border:0;border-radius:13px;padding:14px 18px;font-size:14px;font-weight:650;cursor:pointer;transition:.18s}button:disabled{opacity:.4;cursor:not-allowed}.primary{background:var(--ink);color:white}.soft{background:#f3edef;color:#795864}.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}.full{width:100%;margin-top:14px}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hint{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}.check{display:flex;gap:9px;align-items:flex-start;font-size:12px;color:var(--muted);margin-top:14px}.check input{width:auto;margin-top:2px}.hidden{display:none!important}
+.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}.cat{border:1px solid var(--line);padding:14px;border-radius:14px;text-align:left;background:white}.cat.active{border-color:var(--accent);background:#fbf6f7}.cat b{display:block;font-size:13px;margin-bottom:4px}.cat small{color:var(--muted);font-size:11px}
+.status{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.dots{display:flex;gap:5px}.dots i{height:5px;width:20px;background:#eee8e8;border-radius:8px}.dots i.on{background:var(--accent)}
+.question{font-family:Georgia,serif;font-size:clamp(25px,5vw,36px);line-height:1.25;letter-spacing:-.025em;margin:25px 0}.options{display:grid;gap:10px}.option{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left;display:flex;gap:12px;align-items:center;font-weight:500}.option .letter{height:28px;width:28px;display:grid;place-items:center;background:#f5f2ef;border-radius:9px;color:var(--muted);font-size:12px}.option.selected{border-color:var(--accent);background:#fbf6f7}.option:disabled{opacity:1}.reveal{padding:15px;background:#f8f5f3;border-radius:14px;margin-top:16px;font-size:13px;line-height:1.6}.playerchips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.player{background:#f4f1ee;border-radius:20px;padding:8px 12px;font-size:12px}.footer{text-align:center;color:#aaa;font-size:11px;margin-top:28px}.notice{color:#9b5b69;font-size:12px;margin-top:10px;min-height:16px}
+@media(max-width:520px){.wrap{padding:18px 14px 40px}.card{padding:19px}.split{grid-template-columns:1fr}.hero{padding-top:22px}.categories{grid-template-columns:1fr 1fr}}
+</style></head>
+<body><main class="wrap">
+<div class="top"><div class="brand">COUPLE<span>VERSE</span> ♡</div><div class="pill">A little closer, wherever you are</div></div>
+<section id="home">
+<div class="hero"><div class="eyebrow">A game for two</div><h1>Two hearts.<br>One little world.</h1><p>1,120 questions, unexpected answers and a thousand new ways to feel close.</p></div>
+<div class="card">
+<div class="row"><div class="field"><label>Your name</label><input id="name" maxlength="24" placeholder="What should we call you?"></div></div>
+<label class="check"><input type="checkbox" id="adultHome"> I confirm I am 18 or older. Required only if we choose Spicy & Flirty.</label><div class="split" style="margin-top:14px"><button class="primary" id="create">Create a private room</button><button class="soft" id="showJoin">Join with a code</button></div>
+<div id="joinBox" class="hidden" style="margin-top:16px"><label>Room code</label><input id="roomCode" placeholder="e.g. A8K2P" maxlength="8"><button class="primary full" id="join">Join room</button></div>
+<div class="notice" id="homeNotice"></div>
+<p class="hint">Private rooms are designed for two players. Share the invite link with your person. No public matchmaking.</p>
+</div></section>
+<section id="lobby" class="hidden">
+<div class="hero"><div class="eyebrow">Your private space</div><h1 style="font-size:48px">Just the two of us.</h1><p>Send this room link to your partner and wait for them to join.</p></div>
+<div class="card"><div class="status"><span>ROOM CODE</span><span id="roomState">Waiting for player 2</span></div>
+<div style="display:flex;align-items:center;justify-content:space-between;margin:12px 0"><strong id="code" style="font-size:30px;letter-spacing:.15em">-----</strong><button class="ghost" id="copy">Copy invite link</button></div>
+<div class="playerchips" id="players"></div>
+<div id="hostSettings" class="hidden">
+<label style="margin-top:20px">Choose your mood</label><div class="categories" id="categories"></div>
+<div class="row" style="margin-top:16px"><div class="field"><label>Rounds</label><select id="rounds"><option>10</option><option>25</option><option>50</option><option>100</option></select></div></div>
+<p class="hint">Spicy mode is available only when both players have confirmed they are 18+. Either player can skip any question.</p>
+<button class="primary full" id="start">Start our game</button></div>
+<div id="waiting" class="hint">Your partner's spot is saved. Once they join, the room creator can start the game.</div><div class="notice" id="lobbyNotice"></div>
+</div></section>
+<section id="game" class="hidden">
+<div class="card"><div class="status"><span id="roundLabel">ROUND 1 / 10</span><span id="categoryLabel">CUTE & ROMANTIC</span></div><div class="dots" id="progress" style="margin-top:13px"></div>
+<div class="question" id="question">Your question will appear here.</div><div class="options" id="options"></div><button class="ghost full" id="skip">Skip this question</button>
+<div class="reveal hidden" id="reveal"></div><div class="notice" id="gameNotice"></div>
+<button class="primary full hidden" id="next">Next question</button>
+</div><div class="hint" id="answerStatus">Choose the answer that feels most like you. Your partner won't see it until you both answer.</div>
+</section>
+<section id="finished" class="hidden"><div class="hero"><div class="eyebrow">A little more in sync</div><h1>That's a wrap. ♡</h1><p id="finishText">Thanks for making another memory together.</p></div><div class="card"><div class="eyebrow">Your connection score</div><h1 id="score" style="font-family:Georgia,serif;font-size:58px;margin:12px 0">—</h1><p class="hint">A match is a fun coincidence, not a measure of how much you care. The best part is learning something new.</p><button class="primary full" id="backHome">Play another round</button></div></section>
+<div class="footer">COUPLEVERSE · MADE FOR THE MILES BETWEEN YOU</div>
+</main>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const socket=io(); let bank=[], room=null, host=false, category="cute", selected=null, current=null, roomState=null, adultConfirmed=false;
+const $=id=>document.getElementById(id);
+const names={cute:"Cute & Romantic",spicy:"Spicy & Flirty",funny:"Funny & Weird",memories:"Memories",know:"How Well Do You Know Me?",future:"Future Together",truthdare:"Truth or Dare",all:"Surprise me"};
+fetch("/questions.json").then(r=>r.json()).then(d=>bank=d);
+function show(id){["home","lobby","game","finished"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function note(id,msg){$(id).textContent=msg||""}
+function getName(){return $("name").value.trim()||"Player"}
+function link(){return location.origin+location.pathname+"?room="+room}
+function pickQuestion(cat,used){let pool=bank.filter(q=>(cat==="all"||q.category===cat)&&!used.includes(q.id));if(!pool.length)pool=bank.filter(q=>cat==="all"||q.category===cat);return pool[Math.floor(Math.random()*pool.length)]}
+function renderCategories(){const el=$("categories");el.innerHTML="";Object.entries(names).filter(([k])=>k!=="all").forEach(([k,v])=>{let b=document.createElement("button");b.className="cat"+(category===k?" active":"");b.innerHTML=`<b>${v}</b><small>${k==="spicy"?"Adults only · always optional":"A fresh little vibe"}</small>`;b.onclick=()=>{category=k;renderCategories()};el.appendChild(b)});let b=document.createElement("button");b.className="cat"+(category==="all"?" active":"");b.innerHTML="<b>🎲 Surprise me</b><small>Mix all categories</small>";b.onclick=()=>{category="all";renderCategories()};el.appendChild(b)}
+$("showJoin").onclick=()=>$("joinBox").classList.toggle("hidden");
+$("create").onclick=()=>{note("homeNotice","");socket.emit("room:create",{name:getName(),adultConfirmed:$("adultHome").checked},r=>{if(r.error)return note("homeNotice",r.error);room=r.code;host=true;history.replaceState({}, "", "?room="+room);show("lobby")})};
+$("join").onclick=()=>{room=$("roomCode").value.trim().toUpperCase();socket.emit("room:join",{code:room,name:getName(),adultConfirmed:$("adultHome").checked},r=>{if(r.error)return note("homeNotice",r.error);host=false;history.replaceState({}, "", "?room="+room);show("lobby")})};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(link());note("lobbyNotice","Invite link copied. Send it to your partner!")}catch(e){note("lobbyNotice",link())}};
+$("start").onclick=()=>{socket.emit("game:start",{category,total:Number($("rounds").value)},r=>{if(r.error)note("lobbyNotice",r.error)})};
+$("next").onclick=()=>socket.emit("game:next",{},r=>{if(r.error)note("gameNotice",r.error)});
+$("skip").onclick=()=>{if(selected!==null)return;selected=-1;socket.emit("game:answer",{choice:-1})};
+$("backHome").onclick=()=>{location.href=location.pathname};
+socket.on("room:update",r=>{roomState=r;room=r.code;show(r.status==="playing"? "game":r.status==="finished"?"finished":"lobby");
+$("code").textContent=r.code;$("players").innerHTML=r.players.map(p=>`<span class="player">♡ ${escapeHtml(p.name)}</span>`).join("");
+$("roomState").textContent=r.players.length===2?"Both players are here":"Waiting for player 2";
+$("hostSettings").classList.toggle("hidden",!host||r.players.length!==2);$("waiting").classList.toggle("hidden",host&&r.players.length===2);
+if(r.status==="playing"&&r.question)renderGame(r);
+if(r.status==="finished"){let pct=Math.round(((r.scores.match||0)/r.total)*100);$("score").textContent=pct+"%";$("finishText").textContent=`You matched on ${r.scores.match||0} of ${r.total} questions. Keep discovering each other.`}
+});
+socket.on("game:request-question",({category,used})=>{if(!host)return;let q=pickQuestion(category,used);current=q;socket.emit("game:used",{id:q.id});socket.emit("game:question",{question:q})});
+function renderGame(r){if(!r.question)return;current=r.question;let me=socket.id;selected=Object.prototype.hasOwnProperty.call(r.answers,me)?r.answers[me]:null;
+$("roundLabel").textContent=`ROUND ${r.round+1} / ${r.total}`;$("categoryLabel").textContent=names[r.question.category].toUpperCase();$("question").textContent=r.question.question;
+$("progress").innerHTML=Array.from({length:Math.min(r.total,25)},(_,i)=>`<i class="${i<=r.round?"on":""}"></i>`).join("");
+$("options").innerHTML="";r.question.options.forEach((opt,i)=>{let b=document.createElement("button");b.className="option"+(selected===i?" selected":"");b.disabled=selected!==null||r.revealed;b.innerHTML=`<span class="letter">${"ABCD"[i]}</span><span>${escapeHtml(opt)}</span>`;b.onclick=()=>{selected=i;socket.emit("game:answer",{choice:i})};$("options").appendChild(b)});
+$("skip").disabled=selected!==null||r.revealed;let answered=Object.keys(r.answers).length;$("answerStatus").textContent=r.revealed?"Both answers are in — reveal time.":`${answered} of 2 answers received. Your choice stays private until both have answered.`;
+$("reveal").classList.toggle("hidden",!r.revealed);$("next").classList.toggle("hidden",!r.revealed||!host);
+if(r.revealed){let p1=r.players[0],p2=r.players[1],a=r.answers[p1?Object.keys(r.answers).find(id=>id!==undefined):""];
+let vals=Object.entries(r.answers).map(([id,v])=>({name:id===r.hostId?p1?.name:p2?.name,value:v===-1?"Skipped this one":r.question.options[v]}));
+$("reveal").innerHTML="<b>Your answers</b><br>"+vals.map(v=>`♡ ${escapeHtml(v.name||"Player")}: ${escapeHtml(v.value)}`).join("<br>")+"<br><br>"+(Object.values(r.answers)[0]>=0 && Object.values(r.answers)[0]===Object.values(r.answers)[1]?"✨ Same answer! You matched.":"Different answers — even more to discover.") }
+note("gameNotice","");
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const invite=new URLSearchParams(location.search).get("room");if(invite){$("roomCode").value=invite.toUpperCase();$("joinBox").classList.remove("hidden")}
+renderCategories();
+</script></body></html>
